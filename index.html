@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapLibre Demo</title>
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>MapLibre Demo</h1>
+            <p>Interactive map with markers and controls</p>
+        </header>
+        
+        <div class="map-controls">
+            <div class="control-group">
+                <label for="style-select">Map Style:</label>
+                <select id="style-select">
+                    <!--Replace key with your own key from https://www.maptiler.com/cloud/-->
+                    <option value="https://api.maptiler.com/maps/streets-v2/style.json?key=cFvxz9SIQmum9DHnFDbj">Streets</option>
+                    <option value="https://api.maptiler.com/maps/satellite/style.json?key=cFvxz9SIQmum9DHnFDbj">Satellite</option>
+                    <option value="https://api.maptiler.com/maps/hybrid/style.json?key=cFvxz9SIQmum9DHnFDbj">Hybrid</option>
+                    <option value="https://api.maptiler.com/maps/topo-v2/style.json?key=cFvxz9SIQmum9DHnFDbj">Topographic</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <button id="add-marker-btn" class="btn btn-primary">Add Random Marker</button>
+                <button id="clear-markers-btn" class="btn btn-secondary">Clear Markers</button>
+                <button id="fly-to-location-btn" class="btn btn-primary">Fly to Random Location</button>
+            </div>
+        </div>
+        
+        <div class="map-wrapper">
+            <div id="map"></div>
+            <div class="map-info">
+                <div class="info-card">
+                    <h3>Map Information</h3>
+                    <div id="coordinates">Click on the map to see coordinates</div>
+                    <div id="zoom-level">Zoom: 10</div>
+                    <div id="marker-count">Markers: 0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
